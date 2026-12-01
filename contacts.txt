@@ -1,0 +1,30 @@
+# ============================================================
+#  MiR FIELD GUIDE – CONTACTS
+#  Edit this file to update the contacts shown in the app.
+#
+#  One contact per line, four parts separated by  |
+#     Section | Name | Short description | Number or email
+#
+#  Sections used by the app:  Emergency, Safeguarding, MiR team, Medical
+#  If a number is not known yet, write TBC (it shows highlighted).
+#  Lines starting with # are notes and are not shown.
+#  Write numbers with the country code, e.g. +880 1712 345678
+# ============================================================
+
+Emergency | Police, fire, ambulance | National emergency service, free, 24/7 | 999
+Emergency | Violence against women and children | National helpline, free, 24/7 | 109
+Emergency | Child helpline | Free, 24/7 | 1098
+Emergency | Health advice (Shastho Batayon) | Government health call centre | 16263
+Emergency | Government information | National call centre | 333
+Emergency | Tourist Police, Cox's Bazar | Beach and tourist areas | TBC
+
+Safeguarding | MiR safeguarding focal point | Report concerns straight away | TBC
+
+MiR team | Magnus Wolfe Murray | Founder & Executive Director | TBC
+MiR team | Volunteer coordinator | Arrivals, pick-up, accommodation | TBC
+MiR team | Training Coordinators | Daily coaching plans, camp teams | TBC
+MiR team | MiR email | General enquiries | TBC
+
+Medical | Union Hospital | Very close to the MiR office. Good for urgent care. | TBC
+Medical | Cox's Bazar District Sadar Hospital | Government hospital, Cox's Bazar town | TBC
+Medical | Your travel insurer | Serious cases are usually referred to Chittagong or Dhaka. Call your insurer straight away. | TBC

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MiR Field Guide</title>
+<meta name="description" content="Field guide for Movement in Refuge volunteers and visitors in Cox's Bazar">
+<meta name="theme-color" content="#134C3F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MiR Guide">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* Layout: phone-first field app. Deep-green header band, one view at a time, bottom tab bar; red SOS strip always reachable. */
+:root{
+  --bg:#FBF8F2; --surface:#FFFFFF; --ink:#1D2524; --muted:#5B6664; --line:#E6E0D6;
+  --green:#134C3F; --teal:#00605D; --leaf:#87C381; --gold:#F8D859; --coral:#DD6E49; --pink:#F3BED9;
+  --mint:#EEF5F0; --sun:#FDF6DA; --blush:#FDECF3; --sos:#B3261E; --sos-ink:#FFFFFF; --tbc:#FFF1A6; --tbc-ink:#1D2524;
+  --head-ink:#FFFFFF;
+  --f-display:"Poppins",system-ui,sans-serif; --f-body:"Mulish",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1A18; --surface:#16231F; --ink:#E9EFEC; --muted:#A3B2AD; --line:#2A3A35;
+  --green:#0D3A30; --teal:#3FA29C; --leaf:#87C381; --gold:#F8D859; --coral:#EE8A68; --pink:#F3BED9;
+  --mint:#1A2E28; --sun:#2C2914; --blush:#33202A; --sos:#D9473D; --tbc:#5C5114; --tbc-ink:#FFF6C8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1A18; --surface:#16231F; --ink:#E9EFEC; --muted:#A3B2AD; --line:#2A3A35;
+  --green:#0D3A30; --teal:#3FA29C; --leaf:#87C381; --gold:#F8D859; --coral:#EE8A68; --pink:#F3BED9;
+  --mint:#1A2E28; --sun:#2C2914; --blush:#33202A; --sos:#D9473D; --tbc:#5C5114; --tbc-ink:#FFF6C8; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 var(--f-body);margin:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:1.45rem;color:var(--ink)}
+h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--teal);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--green)}
+
+/* header */
+header.top{background:var(--green);color:var(--head-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header.top img{height:34px;width:auto;display:block}
+.sosbtn{background:var(--sos);color:var(--sos-ink);border:0;border-radius:999px;font:700 .85rem var(--f-display);padding:9px 16px;letter-spacing:.04em;cursor:pointer;text-decoration:none}
+.sosbtn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+main{padding-block:20px 120px}
+section.view{display:grid;gap:18px}
+.eyebrow{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.lead{color:var(--muted);font-size:1.02rem}
+.tbc{background:var(--tbc);color:var(--tbc-ink);padding:0 4px;border-radius:3px;font-weight:600}
+
+/* hero on home */
+.hero{background:var(--green);color:var(--head-ink);border-radius:18px;padding:22px 20px;display:grid;gap:10px}
+.hero h1{font-size:1.75rem}
+.hero p{opacity:.92}
+.hero .eyebrow{color:var(--gold)}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:grid;gap:4px;align-content:start;padding:16px;border-radius:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);min-height:104px}
+.tile b{font-family:var(--f-display);font-size:1rem}
+.tile span{color:var(--muted);font-size:.88rem;font-weight:400}
+.tile i{font-style:normal;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase}
+.t-mint{background:var(--mint)} .t-mint i{color:var(--teal)}
+.t-sun{background:var(--sun)} .t-sun i{color:var(--coral)}
+.t-blush{background:var(--blush)} .t-blush i{color:var(--coral)}
+.t-plain i{color:var(--teal)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px}
+.card.mint{background:var(--mint);border-color:transparent}
+.card.sun{background:var(--sun);border-color:transparent}
+.card.blush{background:var(--blush);border-color:transparent}
+.card.green{background:var(--green);color:var(--head-ink);border-color:transparent}
+.card.green .eyebrow{color:var(--gold)}
+ul.ticks,ul.dots{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.dots li{padding-left:20px;position:relative}
+ul.dots li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.card.green ul.dots li::before{background:var(--gold)}
+ul.dots.no li::before{background:var(--coral);border-radius:2px;transform:rotate(45deg)}
+
+/* checklist */
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin-top:2px}
+.check label{cursor:pointer}
+.check input:checked + label{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress span{display:block;height:100%;background:var(--leaf);width:0;transition:width .3s}
+
+/* accordion */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:16px 18px;font:600 1rem var(--f-display);display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details .body{padding:0 18px 18px;display:grid;gap:10px}
+
+/* contact rows */
+.contacts{display:grid;gap:10px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.crow > div{min-width:0}
+.crow b{display:block;font-family:var(--f-display);font-size:.98rem}
+.crow small{color:var(--muted);display:block}
+.num{font:700 1.15rem var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.copy{border:1px solid var(--line);background:var(--bg);color:var(--teal);border-radius:8px;font:700 .75rem var(--f-display);padding:6px 10px;cursor:pointer;margin-left:8px}
+.crow.big{background:var(--sos);border-color:transparent;color:var(--sos-ink)}
+.crow.big small,.crow.big .num{color:var(--sos-ink)}
+.crow.big .copy{background:transparent;color:var(--sos-ink);border-color:rgba(255,255,255,.5)}
+.rhs{display:flex;align-items:center;flex:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 10px;display:grid;gap:4px;text-align:center}
+.step b{font:700 1.3rem var(--f-display);color:var(--coral)}
+.step strong{font-family:var(--f-display);font-size:.9rem}
+.step span{font-size:.8rem;color:var(--muted)}
+
+/* map */
+.map{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.map svg{display:block;width:100%;min-width:300px;height:auto}
+.phr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}
+.phr b{font-family:var(--f-display);font-weight:600}
+.phr span{color:var(--muted)}
+
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.maps a{display:grid;gap:6px;text-decoration:none;color:var(--ink);font:600 .85rem var(--f-display)}
+.maps img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+@media (max-width:420px){.maps{grid-template-columns:1fr}}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav.tabs a{display:grid;justify-items:center;gap:2px;padding:9px 2px 10px;text-decoration:none;color:var(--muted);font:600 .68rem var(--f-display)}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs a[aria-current="page"]{color:var(--teal)}
+nav.tabs a[aria-current="page"] svg{stroke:var(--teal)}
+.foot{color:var(--muted);font-size:.85rem}
+@media (max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .step:last-child{grid-column:1 / -1}}
+@media (max-width:380px){.tiles{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a.num{text-decoration:none}</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a href="#home" aria-label="MiR Field Guide home"><img src="logo.png" alt="Movement in Refuge"></a>
+    <a class="sosbtn" href="#emergency">SOS · Emergency</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <span class="eyebrow">Volunteer & visitor field guide</span>
+    <h1>Welcome to Movement in Refuge</h1>
+    <p>Everything you need for your time with MiR in Cox's Bazar: getting here, working in the Rohingya camps, how we keep people safe, and who to call.</p>
+  </div>
+  <div class="tiles">
+    <a class="tile t-mint" href="#arrive"><i>Before & on arrival</i><b>Getting here</b><span>Visa, travel, money, health</span></a>
+    <a class="tile t-sun" href="#camps"><i>Field</i><b>The camps</b><span>Access, maps, camp rules</span></a>
+    <a class="tile t-blush" href="#safeguarding"><i>Must read</i><b>Safeguarding</b><span>Keeping children and adults safe</span></a>
+    <a class="tile t-plain" href="#conduct"><i>Must sign</i><b>Code of conduct</b><span>How we behave, on and off duty</span></a>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <h3>Your arrival checklist</h3><span class="foot" id="prog-label">0 of 10 done</span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="prog-bar"></span></div>
+    <div id="checklist"></div>
+    <p class="foot">Ticks are saved on this device only.</p>
+  </div>
+
+  <div class="card sun" id="install">
+    <h3>Add this guide to your phone</h3>
+    <p><b>iPhone:</b> open in Safari, tap the Share button, then <b>Add to Home Screen</b>.<br><b>Android:</b> open in Chrome, tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</p>
+    <p class="foot">Once added, the guide works offline, even in the camps.</p>
+  </div>
+  <div class="card green">
+    <span class="eyebrow">Who we are</span>
+    <p>MiR brings sport, yoga and chess to refugees and the host communities around them. We train coaches from within those communities: men to coach boys, and women to coach girls.</p>
+    <p>We started in Cox's Bazar, Bangladesh, home to over 1.2 million Rohingya refugees from Myanmar. As a visitor, your role is to help build the skills and experience of our local coaches.</p>
+  </div>
+  <div class="card mint">
+    <span class="eyebrow" style="color:var(--teal)">Our local partner</span>
+    <p>We work through <b>Humanitarian Assistance Programme (HAP)</b>, an NGO registered in Bangladesh. HAP pays our coaches and buys equipment with funds raised by MiR, and accounts for all spending every month.</p>
+  </div>
+</section>
+
+<!-- ARRIVE -->
+<section class="view" id="v-arrive" hidden>
+  <div><span class="eyebrow">Getting here</span><h2>Before you travel and when you land</h2></div>
+
+  <details open><summary>Visa and invitation letter</summary><div class="body">
+    <ul class="dots">
+      <li><b>MiR / HAP provide your invitation letter.</b> Send the team a copy of your passport and your exact travel dates.</li>
+      <li>Bring a <b>printed copy</b> of the letter. You will need it when you arrive in Bangladesh.</li>
+      <li>Many nationalities can get a <b>visa on arrival</b> (about USD 50, 30 days). Search online for the current list of eligible countries before you book.</li>
+      <li>Also print your return ticket and accommodation details.</li>
+      <li>Your passport must be valid for at least 6 months.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Travelling to Cox's Bazar</summary><div class="body">
+    <ul class="dots">
+      <li>Fly into <b>Dhaka</b> (Hazrat Shahjalal International Airport), then a domestic flight of about 1 hour to <b>Cox's Bazar Airport</b>.</li>
+      <li>We recommend these domestic airlines:
+        <a href="https://usbair.com/" target="_blank" rel="noopener">US-Bangla Airlines</a>,
+        <a href="https://www.flynovoair.com/" target="_blank" rel="noopener">NOVOAIR</a> and
+        <a href="https://airastra.com/" target="_blank" rel="noopener">Air Astra</a>.</li>
+      <li>Send your flight details to MiR. We will arrange airport pick-up: <span class="tbc">[contact]</span>.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Getting around Cox's Bazar and to the camps</summary><div class="body">
+    <ul class="dots">
+      <li>In town, use a <b>tom-tom</b> (electric three-wheeler) or CNG auto-rickshaw. Agree the fare before you get in.</li>
+      <li>The camps are south of Cox's Bazar town along the Cox's Bazar–Teknaf road. Camps 1E and 1W (Kutupalong, Ukhiya) are about 1 hour's drive; Nayapara (Teknaf) is about 2 to 2.5 hours.</li>
+      <li>You travel to the camps with the MiR team: <span class="tbc">[transport arrangements]</span>.</li>
+      <li>See the maps on the <a href="#camps">Camps</a> page.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Accommodation</summary><div class="body">
+    <p>MiR has a <b>3-bedroom apartment</b> in Cox's Bazar for visiting volunteers, with three bathrooms, a well-equipped kitchen and a large training area. Address and house rules: <span class="tbc">[add]</span>.</p>
+    <p>Local markets and shops are about 15 minutes' walk away, or a few minutes by tom-tom.</p>
+    <p>Volunteers training with SHI in Dhaka or at SHI centres are hosted by SHI.</p>
+  </div></details>
+
+  <details><summary>Money, phone and internet</summary><div class="body">
+    <ul class="dots">
+      <li>Currency is the <b>Bangladeshi taka (BDT)</b>. ATMs work in Cox's Bazar town; carry cash for the camps and local transport.</li>
+      <li>We recommend an <b>eSIM</b> from <a href="https://www.airalo.com/" target="_blank" rel="noopener">Airalo</a>. Install the app and buy a Bangladesh eSIM before you travel, so there's no need for a physical SIM. Check your phone supports eSIM.</li>
+      <li>You can also buy a local SIM at the airport or in town (bring your passport).</li>
+      <li>Mobile data is patchy inside the camps. Download this guide and offline maps before you go.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Health</summary><div class="body">
+    <ul class="dots">
+      <li>See a travel clinic 6–8 weeks before you leave for vaccines and malaria advice.</li>
+      <li><b>Dengue</b> is common: use repellent, long sleeves and a mosquito net.</li>
+      <li>Drink only bottled or filtered water. Carry water and oral rehydration salts in the field.</li>
+      <li>We use <b>local hospitals</b> for any urgent care. They are good, friendly and quite affordable. <b>Union Hospital</b> is very close to the MiR office (see <a href="#contacts">Contacts</a>).</li>
+      <li>You must have <b>travel health insurance</b> that includes medical evacuation.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Weather and what to wear</summary><div class="body">
+    <ul class="dots">
+      <li><b>Nov–Feb</b>: dry and pleasant. <b>Mar–May</b>: very hot. <b>Jun–Oct</b>: monsoon, with heavy rain and landslide risk. Cyclones are most likely in Apr–May and Oct–Nov.</li>
+      <li>Dress modestly: loose clothes covering shoulders and knees. Women: long tops or a kurta, with a scarf for the camps.</li>
+      <li>Bring a hat, sunscreen, light rain jacket, and comfortable shoes you can coach in.</li>
+    </ul>
+  </div></details>
+
+  <div class="card sun">
+    <h3>A few useful words</h3>
+    <p class="foot">Bangla is spoken by host communities. Rohingya speak their own language, which is close to the Chittagonian dialect. Your MiR coach or interpreter will help.</p>
+    <div class="phr">
+      <b>Assalamu alaikum</b><span>Hello (used by everyone)</span>
+      <b>Dhonnobad</b><span>Thank you (Bangla)</span>
+      <b>Kemon achen?</b><span>How are you? (Bangla)</span>
+      <b>Ji / Na</b><span>Yes / No</span>
+      <b>Khub bhalo!</b><span>Very good! (great for coaching)</span>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPS -->
+<section class="view" id="v-camps" hidden>
+  <div><span class="eyebrow">The camps</span><h2>Working in the Rohingya camps</h2>
+  <p class="lead">Over a million Rohingya refugees live in 33 camps in Ukhiya and Teknaf (sub-districts). The camps are run by the Government of Bangladesh through the Refugee Relief and Repatriation Commissioner (RRRC), with a Camp-in-Charge (CiC) for each camp.</p></div>
+
+  <div class="card green">
+    <span class="eyebrow">Camp access</span>
+    <ul class="dots">
+      <li><b>Never enter a camp without approval.</b> The camp pass is issued by the RRRC, based on a terms of reference (a plan for each visit) that MiR prepares. Approval can take <b>up to 3 days</b>.</li>
+      <li>Carry a <b>photocopy of your passport</b>, your camp pass and MiR ID. A photocopy is usually enough: we recommend leaving your passport at the MiR office.</li>
+      <li>Camp access is daytime only. Leave by <span class="tbc">[time]</span> with your MiR team.</li>
+      <li>Always travel with MiR staff or coaches, never on your own.</li>
+    </ul>
+  </div>
+
+  <h3>Where MiR works</h3>
+  <p class="foot">MiR works in <b>Camps 1E and 1W</b> (Kutupalong, Ukhiya) and <b>Nayapara</b> (Teknaf). Tap a map to open it full size.</p>
+  <div class="maps">
+    <a href="map-coxs-bazar.jpg" target="_blank" rel="noopener"><img src="map-coxs-bazar.jpg" alt="ISCG map of all Rohingya camps in Cox's Bazar district, along the Cox's Bazar–Teknaf road, with refugee population per camp, 31 October 2025" loading="lazy"><span>All camps, Cox's Bazar district</span></a>
+    <a href="map-ukhiya.jpg" target="_blank" rel="noopener"><img src="map-ukhiya.jpg" alt="ISCG map of camps in Ukhiya, including Camps 1E and 1W in the Kutupalong Balukhali Expansion Site, 31 October 2025" loading="lazy"><span>Ukhiya camps, incl. 1E and 1W</span></a>
+  </div>
+  <p class="foot">Maps: ISCG, refugee population as of 31 October 2025. <a href="iscg-reference-map-oct-2025.pdf" target="_blank" rel="noopener">Open the full PDF</a> (3 pages, including Teknaf).</p>
+  <div class="card">
+    <h3>More maps and information</h3>
+    <ul class="dots">
+      <li><a href="https://www.google.com/maps/search/Kutupalong+Rohingya+Camp+1E" target="_blank" rel="noopener">Camp 1E, Kutupalong (Google Maps)</a></li>
+      <li><a href="https://www.google.com/maps/search/Nayapara+Refugee+Camp+Teknaf" target="_blank" rel="noopener">Nayapara Refugee Camp, Teknaf (Google Maps)</a></li>
+      <li><a href="https://data.unhcr.org/en/country/bgd" target="_blank" rel="noopener">UNHCR Bangladesh data portal: official camp maps</a></li>
+      <li><a href="https://rohingyaresponse.org/" target="_blank" rel="noopener">Rohingya Response platform</a>: an overview of the whole response, with sector reports and meeting minutes</li>
+      <li>MiR shelter locations and block numbers: <span class="tbc">[add GPS pins]</span></li>
+    </ul>
+    <p class="foot">Download offline maps of Ukhiya and Teknaf before you go into the camps.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="card mint"><h3>Do</h3><ul class="dots">
+      <li>Greet people with "Assalamu alaikum".</li>
+      <li>Follow the lead of MiR coaches.</li>
+      <li>Ask before entering any shelter.</li>
+      <li>Carry water and a snack for yourself.</li>
+    </ul></div>
+    <div class="card blush"><h3>Don't</h3><ul class="dots no">
+      <li>Give cash, gifts or sweets.</li>
+      <li>Take photos without consent.</li>
+      <li>Discuss politics, religion or repatriation.</li>
+      <li>Promise help MiR can't give.</li>
+    </ul></div>
+  </div>
+
+  <div class="card sun">
+    <h3>Photos and social media</h3>
+    <ul class="dots">
+      <li>Only take photos with the person's consent, and a parent's consent for children.</li>
+      <li>Never post photos showing faces of children, camp block numbers, or anything that shows where someone lives.</li>
+      <li>Share photos with MiR first. Our communications team decides what is published.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CODE OF CONDUCT -->
+<section class="view" id="v-conduct" hidden>
+  <div><span class="eyebrow">Must sign before you start</span><h2>Code of conduct</h2>
+  <p class="lead">Every MiR staff member, coach and volunteer signs our Code of Conduct. These are the key commitments. Please read the <a href="mir-code-of-conduct-v1.pdf" target="_blank" rel="noopener">full Code of Conduct (Annex F, v1.0)</a>.</p></div>
+
+  <div class="card green">
+    <span class="eyebrow">We commit to</span>
+    <ul class="dots">
+      <li>Treat everyone with <b>dignity and respect</b>, whatever their age, gender, religion, ethnicity or ability.</li>
+      <li>Put the <b>safety and wellbeing of participants first</b>, always.</li>
+      <li>Respect local culture, religion and dress, and the leadership of Rohingya coaches.</li>
+      <li>Act within the law of Bangladesh and the rules of the RRRC and camp authorities.</li>
+      <li>Use MiR money, equipment and information honestly and carefully.</li>
+      <li>Follow the <b>two-adult principle</b>: never be alone with a single child in a private or unseen place.</li>
+      <li>Get <b>written consent</b> before photographing participants (a parent's for under-18s), and turn off geotagging.</li>
+      <li>Tell the safeguarding focal point before you start about any conviction, charge or finding of misconduct involving harm to children or vulnerable adults.</li>
+      <li>Challenge behaviour that breaks this Code, and <b>report any concern straight away</b>. If you're unsure, report it.</li>
+    </ul>
+  </div>
+  <div class="card blush">
+    <h3>Never</h3>
+    <ul class="dots no">
+      <li>Any form of sexual activity with a child (under 18), whatever local customs or the age of consent.</li>
+      <li>Exchange money, jobs, goods or help for sex or sexual favours.</li>
+      <li>Physical punishment, shouting at, humiliating or threatening anyone.</li>
+      <li>Use alcohol or drugs on duty or in the camps.</li>
+      <li>Have a sexual or romantic relationship with any programme participant.</li>
+      <li>Message a child privately on personal phones, apps or social media.</li>
+      <li>Accept gifts or favours that could affect your work.</li>
+      <li>Use your position for personal gain.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Before your first day</h3>
+    <ul class="dots">
+      <li>Read and sign the MiR Code of Conduct.</li>
+      <li>Complete MiR's safeguarding training.</li>
+      <li>Complete Prevention of Sexual Exploitation, Abuse and Harassment (PSEAH) training: <span class="tbc">[link to PSEAH course]</span>.</li>
+      <li>Sign the <b>Acknowledgement and Acceptance</b> at the end of the Code (section 7) and give it to the MiR team.</li>
+    </ul>
+    <p class="foot">Breaking the code can mean ending your placement, and serious cases are reported to the authorities.</p>
+  </div>
+</section>
+
+<!-- SAFEGUARDING -->
+<section class="view" id="v-safeguarding" hidden>
+  <div><span class="eyebrow">Must read</span><h2>Safeguarding basics</h2>
+  <p class="lead">Safeguarding means keeping the children, young people and adults we work with safe from harm, abuse and exploitation, including harm caused by us.</p></div>
+
+  <div class="tiles">
+    <div class="card mint"><h3>Always</h3><ul class="dots">
+      <li>Work where others can see you. Two adults with every group.</li>
+      <li>Women coach women and girls.</li>
+      <li>Keep physical contact minimal: high fives, and only coaching contact that is needed and explained.</li>
+      <li>Listen to children and take them seriously.</li>
+    </ul></div>
+    <div class="card blush"><h3>Never</h3><ul class="dots no">
+      <li>Be alone with a child, or take one anywhere.</li>
+      <li>Give out your number or connect with participants on social media.</li>
+      <li>Visit participants' shelters on your own.</li>
+      <li>Ignore a concern or keep it to yourself.</li>
+    </ul></div>
+  </div>
+
+  <h3>If someone tells you something worrying</h3>
+  <div class="steps">
+    <div class="step"><b>1</b><strong>Listen</strong><span>Stay calm, let them talk</span></div>
+    <div class="step"><b>2</b><strong>Reassure</strong><span>"You did the right thing telling me"</span></div>
+    <div class="step"><b>3</b><strong>Don't promise</strong><span>You can't keep it secret</span></div>
+    <div class="step"><b>4</b><strong>Don't investigate</strong><span>No questioning, no confronting</span></div>
+    <div class="step"><b>5</b><strong>Report</strong><span>To MiR's safeguarding focal point straight away</span></div>
+  </div>
+
+  <div class="card green">
+    <span class="eyebrow">Report a concern</span>
+    <p>Report any concern about a child or adult, or about the behaviour of anyone working with MiR, <b>straight away</b>. If you're unsure, report it. If the focal point isn't available, report to the Executive Director. If someone is in immediate danger, call 999 first.</p>
+    <div class="contacts" data-section="Safeguarding"></div>
+    <p class="foot" style="color:inherit;opacity:.85">Write down what you saw or heard, in their words, with the date and time. Share it only with the safeguarding focal point.</p>
+  </div>
+</section>
+
+<!-- CONTACTS / EMERGENCY -->
+<section class="view" id="v-contacts" hidden>
+  <div id="emergency"><span class="eyebrow">Contacts</span><h2>Emergency numbers</h2><p class="foot">Tap a number to call it.</p></div>
+  <div class="contacts" data-section="Emergency"></div>
+  <h2>MiR team</h2>
+  <div class="contacts" data-section="MiR team"></div>
+  <div class="contacts" data-section="Safeguarding"></div>
+  <h2>Medical care</h2>
+  <div class="contacts" data-section="Medical"></div>
+  <p class="foot" id="contacts-status"></p>
+  <div class="card sun">
+    <h3>Your embassy</h3>
+    <p>Register your trip with your embassy in Dhaka and save their emergency number. If you lose your passport, call them and tell MiR straight away.</p>
+  </div>
+  <p class="foot">National numbers were correct at the time of writing. Check them with your MiR team on arrival.</p>
+</section>
+
+<p class="foot" style="text-align:center;margin-top:28px">Movement in Refuge · Field guide for volunteers and visitors · Version 3, December 2026<br>Items marked <span class="tbc">[like this]</span> are still being added.</p>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#arrive" data-v="arrive"><svg viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-7 2-5-4-2 1 3 5-5 2z"/><path d="M3 21h18"/></svg>Arrive</a>
+    <a href="#camps" data-v="camps"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Camps</a>
+    <a href="#conduct" data-v="conduct"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Conduct</a>
+    <a href="#safeguarding" data-v="safeguarding"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Safety</a>
+    <a href="#contacts" data-v="contacts"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Contacts</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var views=['home','arrive','camps','conduct','safeguarding','contacts'];
+  function show(){
+    var h=(location.hash||'#home').slice(1); var v=h==='emergency'?'contacts':h;
+    if(views.indexOf(v)<0) v='home';
+    views.forEach(function(x){document.getElementById('v-'+x).hidden=(x!==v);});
+    document.querySelectorAll('nav.tabs a').forEach(function(a){ if(a.dataset.v===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+
+  var items=['Invitation letter received and printed','Visa checked for my passport','Flights booked and sent to MiR','Travel and medical evacuation insurance','Vaccines and malaria advice from a travel clinic','Code of Conduct read and Acknowledgement signed','Safeguarding training completed','PSEAH training completed','Passport copy and travel dates sent to MiR','Emergency numbers saved in my phone'];
+  var key='mir-fg-checks', st={};
+  try{ st=JSON.parse(localStorage.getItem(key)||'{}')||{}; }catch(e){ st={}; }
+  var box=document.getElementById('checklist');
+  items.forEach(function(t,i){
+    var d=document.createElement('div'); d.className='check';
+    d.innerHTML='<input type="checkbox" id="ck'+i+'"><label for="ck'+i+'"></label>';
+    d.querySelector('label').textContent=t;
+    var c=d.querySelector('input'); c.checked=!!st[i];
+    c.addEventListener('change',function(){ st[i]=c.checked; try{localStorage.setItem(key,JSON.stringify(st));}catch(e){} prog(); });
+    box.appendChild(d);
+  });
+  function prog(){ var n=items.filter(function(_,i){return st[i];}).length;
+    document.getElementById('prog-label').textContent=n+' of '+items.length+' done';
+    document.getElementById('prog-bar').style.width=(100*n/items.length)+'%'; }
+  prog();
+
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.dataset.copy, done=function(){ b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1500); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ sel(b); }); } else sel(b);
+    });
+  });
+  function sel(b){ var n=b.parentNode.querySelector('.num'); var r=document.createRange(); r.selectNodeContents(n); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+  // ---- contacts from contacts.txt ----
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(text){
+    var rows=text.split(/\r?\n/).map(function(l){return l.trim();}).filter(function(l){return l && l.charAt(0)!=='#';})
+      .map(function(l){var p=l.split('|').map(function(x){return x.trim();});return {sec:p[0]||'',name:p[1]||'',detail:p[2]||'',num:p[3]||''};});
+    document.querySelectorAll('[data-section]').forEach(function(box){
+      var sec=box.getAttribute('data-section'); var list=rows.filter(function(r){return r.sec.toLowerCase()===sec.toLowerCase();});
+      box.innerHTML=list.map(function(r,i){
+        var tbc=!r.num||/^(tbc|\[)/i.test(r.num); var big=(sec==='Emergency'&&i===0)?' big':'';
+        var dial=r.num.replace(/[^\d+]/g,''); var isMail=r.num.indexOf('@')>0;
+        var numHtml=tbc?'<span class="num tbc">'+esc(r.num||'TBC')+'</span>':
+          (isMail?'<a class="num" href="mailto:'+esc(r.num)+'">'+esc(r.num)+'</a>':'<a class="num" href="tel:'+dial+'">'+esc(r.num)+'</a>');
+        return '<div class="crow'+big+'"><div><b>'+esc(r.name)+'</b><small>'+esc(r.detail)+'</small></div><div class="rhs">'+numHtml+'</div></div>';
+      }).join('');
+    });
+  }
+  fetch('contacts.txt',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(render)
+    .catch(function(){document.getElementById('contacts-status').textContent='Contacts could not be loaded. Open the guide once while online.';});
+  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+})();
+</script>
+</body>
+</html>
