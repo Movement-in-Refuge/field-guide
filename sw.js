@@ -1,10 +1,10 @@
 // MiR Field Guide – offline support.
 // Shows the saved copy straight away (works with no signal), and fetches
 // the latest version in the background, so updates appear next time it opens.
-const CACHE = 'mir-guide-v3';
+const CACHE = 'mir-guide-v5';
 const FILES = ['./', 'index.html', 'contacts.txt', 'logo.png', 'icon-192.png', 'icon-512.png',
   'manifest.webmanifest', 'map-coxs-bazar.jpg', 'map-ukhiya.jpg',
-  'iscg-reference-map-oct-2025.pdf', 'mir-code-of-conduct-v1.pdf'];
+  'iscg-reference-map-oct-2025.pdf', 'MiR-Code-of-Conduct.pdf'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -133,6 +133,16 @@ details .body{padding:0 18px 18px;display:grid;gap:10px}
 .maps a{display:grid;gap:6px;text-decoration:none;color:var(--ink);font:600 .85rem var(--f-display)}
 .maps img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
 @media (max-width:420px){.maps{grid-template-columns:1fr}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three div{display:grid;gap:4px;align-content:start}
+.three b{font:700 1.6rem var(--f-display);color:var(--gold);line-height:1}
+@media (max-width:560px){.three{grid-template-columns:1fr}}
+.crow{color:var(--ink)}
+.card{align-content:start}
+@media (max-width:560px){.tiles.txt{grid-template-columns:1fr}}
+.docbtn{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:14px;background:var(--teal);color:#fff;text-decoration:none;font:700 1.05rem var(--f-display)}
+.docbtn small{font:600 .82rem var(--f-body);opacity:.9}
+.docbtn span::after{content:"  \2192"}
 /* bottom nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -330,18 +340,15 @@ a.num{text-decoration:none}</style>
 
   <div class="card sun">
     <h3>Photos and social media</h3>
-    <ul class="dots">
-      <li>Only take photos with the person's consent, and a parent's consent for children.</li>
-      <li>Never post photos showing faces of children, camp block numbers, or anything that shows where someone lives.</li>
-      <li>Share photos with MiR first. Our communications team decides what is published.</li>
-    </ul>
+    <p>Only take photos with your host's approval and written consent, and never post participants or the camp's name without MiR's permission. Full rules are in the <a href="#safeguarding">Safeguarding briefing</a>.</p>
   </div>
 </section>
 
 <!-- CODE OF CONDUCT -->
 <section class="view" id="v-conduct" hidden>
   <div><span class="eyebrow">Must sign before you start</span><h2>Code of conduct</h2>
-  <p class="lead">Every MiR staff member, coach and volunteer signs our Code of Conduct. These are the key commitments. Please read the <a href="mir-code-of-conduct-v1.pdf" target="_blank" rel="noopener">full Code of Conduct (Annex F, v1.0)</a>.</p></div>
+  <p class="lead">Every MiR staff member, coach and volunteer signs our Code of Conduct. These are the key commitments. Please read the <a href="MiR-Code-of-Conduct.pdf" target="_blank" rel="noopener">full Code of Conduct (Annex F, v1.0)</a>.</p></div>
+  <a class="docbtn" href="MiR-Code-of-Conduct.pdf" target="_blank" rel="noopener"><span>Read the full Code of Conduct</span><small>Annex F, Version 1.0 · PDF</small></a>
 
   <div class="card green">
     <span class="eyebrow">We commit to</span>
@@ -384,38 +391,96 @@ a.num{text-decoration:none}</style>
 
 <!-- SAFEGUARDING -->
 <section class="view" id="v-safeguarding" hidden>
-  <div><span class="eyebrow">Must read</span><h2>Safeguarding basics</h2>
-  <p class="lead">Safeguarding means keeping the children, young people and adults we work with safe from harm, abuse and exploitation, including harm caused by us.</p></div>
-
-  <div class="tiles">
-    <div class="card mint"><h3>Always</h3><ul class="dots">
-      <li>Work where others can see you. Two adults with every group.</li>
-      <li>Women coach women and girls.</li>
-      <li>Keep physical contact minimal: high fives, and only coaching contact that is needed and explained.</li>
-      <li>Listen to children and take them seriously.</li>
-    </ul></div>
-    <div class="card blush"><h3>Never</h3><ul class="dots no">
-      <li>Be alone with a child, or take one anywhere.</li>
-      <li>Give out your number or connect with participants on social media.</li>
-      <li>Visit participants' shelters on your own.</li>
-      <li>Ignore a concern or keep it to yourself.</li>
-    </ul></div>
-  </div>
-
-  <h3>If someone tells you something worrying</h3>
-  <div class="steps">
-    <div class="step"><b>1</b><strong>Listen</strong><span>Stay calm, let them talk</span></div>
-    <div class="step"><b>2</b><strong>Reassure</strong><span>"You did the right thing telling me"</span></div>
-    <div class="step"><b>3</b><strong>Don't promise</strong><span>You can't keep it secret</span></div>
-    <div class="step"><b>4</b><strong>Don't investigate</strong><span>No questioning, no confronting</span></div>
-    <div class="step"><b>5</b><strong>Report</strong><span>To MiR's safeguarding focal point straight away</span></div>
-  </div>
+  <div><span class="eyebrow">Must read before your visit</span><h2>Safeguarding briefing</h2>
+  <p class="lead">Safeguarding means making sure MiR's people, activities and programmes do not harm the children, young people and adults we work with. As a visitor, you are part of that.</p></div>
 
   <div class="card green">
-    <span class="eyebrow">Report a concern</span>
-    <p>Report any concern about a child or adult, or about the behaviour of anyone working with MiR, <b>straight away</b>. If you're unsure, report it. If the focal point isn't available, report to the Executive Director. If someone is in immediate danger, call 999 first.</p>
+    <span class="eyebrow">Three things to know before you meet anyone</span>
+    <div class="three">
+      <div><b>1</b><p>MiR's <a href="#conduct" style="color:inherit">Code of Conduct</a> applies to you.</p></div>
+      <div><b>2</b><p>You stay with your host, and you take photos only with MiR's approval.</p></div>
+      <div><b>3</b><p>If something worries you, you tell MiR's safeguarding focal point.</p></div>
+    </div>
+  </div>
+
+  <a class="docbtn" href="MiR-Code-of-Conduct.pdf" target="_blank" rel="noopener"><span>Read the full Code of Conduct</span><small>Annex F, Version 1.0 · PDF</small></a>
+
+  <div class="card">
+    <h3>The Code of Conduct applies to you</h3>
+    <ul class="dots">
+      <li><b>Everyone on the visit:</b> visitors, delegations, interpreters and supporters, paid or unpaid.</li>
+      <li><b>For your whole stay:</b> from arrival to departure, including evenings, travel, and anything you post online afterwards.</li>
+    </ul>
+  </div>
+  <div class="card blush" style="border-left:5px solid var(--sos)">
+    <h3>Zero tolerance for sexual exploitation and abuse</h3>
+    <ul class="dots no">
+      <li>Sexual exploitation and abuse are <b>gross misconduct</b>.</li>
+      <li>No sexual activity with anyone <b>under 18</b>, whatever the local age of consent. Believing someone was older is no excuse.</li>
+      <li>Never exchange money, work, goods, help or services for sex.</li>
+      <li>No sexual relationship that misuses your position.</li>
+    </ul>
+  </div>
+
+  <h3>During your visit: stay with your host</h3>
+  <div class="tiles txt">
+    <div class="card mint"><h3>Stay where others can see you</h3><p>Go only where your host takes you. No unplanned stops or visits.</p></div>
+    <div class="card mint"><h3>Never alone with a participant</h3><p>Do not look after participants yourself, even for a few minutes.</p></div>
+    <div class="card mint"><h3>Private spaces</h3><p>Do not enter shelters, toilets or other private spaces. Men do not enter spaces for women and girls. This includes security staff.</p></div>
+    <div class="card mint"><h3>No weapons</h3><p>No weapons in any MiR space. Armed escorts wait outside.</p></div>
+  </div>
+
+  <h3>When you meet participants</h3>
+  <div class="tiles txt">
+    <div class="card sun"><h3>No touching</h3><p>Do not hug, hold or touch participants. A smile and a greeting are enough.</p></div>
+    <div class="card sun"><h3>No giving, no gifts</h3><p>While you are with MiR, people see you as MiR. Do not give money, food, water or anything else. Do not accept gifts.</p></div>
+    <div class="card sun"><h3>No promises, no contact details</h3><p>Be honest about your role. Do not give out your phone number or social media. If someone asks you for help, tell your host.</p></div>
+    <div class="card sun"><h3>Do not ask about harm</h3><p>Do not ask participants about harm they have experienced. No interviews or filming unless your host has arranged it in advance, with consent.</p></div>
+  </div>
+
+  <h3>Photos and recordings</h3>
+  <div class="tiles txt">
+    <div class="card"><span class="eyebrow">Before you take a photo</span><ul class="dots">
+      <li>Only with your host's approval, and only where <b>written consent</b> is in place.</li>
+      <li>If someone says no or turns away, do not photograph them. Do not ask anyone to pose or act.</li>
+      <li><b>A covered face is not enough:</b> people can be known by their clothes, their shelter or who they are with.</li>
+      <li>No photos, video or audio on your own phone unless MiR agrees. Turn off location. No phones near toilets or changing areas.</li>
+    </ul></div>
+    <div class="card"><span class="eyebrow">After the visit</span><ul class="dots">
+      <li>Use a photo only for the purpose the person agreed to.</li>
+      <li>No names, places or captions that could show who a person is or where they live.</li>
+      <li>Do not post or share images or names of participants without MiR's permission, including stories, live video and messaging groups.</li>
+      <li>Do not name or tag the camp or site. Do not connect with participants on social media.</li>
+    </ul></div>
+  </div>
+  <p class="foot">Remember: people may find it hard to say no to a visitor.</p>
+
+  <h3>If someone tells you about possible harm</h3>
+  <div class="steps">
+    <div class="step"><b>1</b><strong>Listen</strong><span>Full attention. Don't hurry them. Let silences happen.</span></div>
+    <div class="step"><b>2</b><strong>Ask what they need</strong><span>Ask what they need now, not what happened.</span></div>
+    <div class="step"><b>3</b><strong>Validate</strong><span>"Thank you for telling me." "This is not your fault."</span></div>
+    <div class="step"><b>4</b><strong>Ask if they're safe</strong><span>Do they feel safe now? What are they worried about?</span></div>
+    <div class="step"><b>5</b><strong>Say what you'll do</strong><span>Tell them who you will speak to.</span></div>
+  </div>
+  <div class="card sun"><p><b>Never promise to keep it secret.</b> Don't ask questions or try to find out more: part of the story is enough. Then contact the safeguarding focal point.</p></div>
+
+  <div class="card green">
+    <span class="eyebrow">Reporting a concern</span>
+    <ul class="dots">
+      <li><b>Contact MiR's safeguarding focal point (OSFP) straight away</b>, yourself and directly, not through your host. If the OSFP can't be reached, contact the Executive Director.</li>
+      <li><b>Do not act on it yourself.</b> Don't confront anyone or look into it.</li>
+      <li><b>Keep it private.</b> Don't discuss it with others on the visit or afterwards, speak to media, or post about it. Only MiR's Executive Director speaks for MiR on safeguarding.</li>
+      <li>If the concern is about the OSFP or the Executive Director, contact the Safeguarding Oversight Committee.</li>
+    </ul>
     <div class="contacts" data-section="Safeguarding"></div>
-    <p class="foot" style="color:inherit;opacity:.85">Write down what you saw or heard, in their words, with the date and time. Share it only with the safeguarding focal point.</p>
+    <p style="font-weight:700">You do not need proof. If you think someone may be harmed, contact the OSFP.</p>
+    <p class="foot" style="color:inherit;opacity:.85">If someone is in immediate danger, call 999 first. Your host for the visit will give you their number on arrival.</p>
+  </div>
+
+  <div class="card mint">
+    <h3>Volunteering for longer, or coaching?</h3>
+    <p>You will also complete MiR's full safeguarding training (Modules 1–4) before you start working with participants. Ask the MiR team for the next session.</p>
   </div>
 </section>
 
@@ -462,7 +527,7 @@ a.num{text-decoration:none}</style>
   }
   window.addEventListener('hashchange',show); show();
 
-  var items=['Invitation letter received and printed','Visa checked for my passport','Flights booked and sent to MiR','Travel and medical evacuation insurance','Vaccines and malaria advice from a travel clinic','Code of Conduct read and Acknowledgement signed','Safeguarding training completed','PSEAH training completed','Passport copy and travel dates sent to MiR','Emergency numbers saved in my phone'];
+  var items=['Invitation letter received and printed','Visa checked for my passport','Flights booked and sent to MiR','Travel and medical evacuation insurance','Vaccines and malaria advice from a travel clinic','Code of Conduct read and Acknowledgement signed','Safeguarding briefing read (plus training if volunteering)','PSEAH training completed','Passport copy and travel dates sent to MiR','Emergency numbers saved in my phone'];
   var key='mir-fg-checks', st={};
   try{ st=JSON.parse(localStorage.getItem(key)||'{}')||{}; }catch(e){ st={}; }
   var box=document.getElementById('checklist');

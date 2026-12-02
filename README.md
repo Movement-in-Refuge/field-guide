@@ -27,7 +27,7 @@ All other wording is in `index.html`. Small wording changes can be made the same
 | `index.html` | The app: all pages and text |
 | `contacts.txt` | Contacts and phone numbers (edit this) |
 | `map-*.jpg`, `iscg-reference-map-oct-2025.pdf` | Camp maps (ISCG, 31 Oct 2025) |
-| `mir-code-of-conduct-v1.pdf` | Full MiR Code of Conduct (Annex F, v1.0) |
+| `MiR-Code-of-Conduct.pdf` | Full MiR Code of Conduct (Annex F, v1.0) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Makes it installable and work offline |
 
 **Note:** this site is public. Anyone with the link can see it, so don't add
